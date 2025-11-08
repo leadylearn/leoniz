@@ -1,24 +1,30 @@
-import logo from './logo.svg';
-import './App.css';
+import React from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import  LeonizHomepage from "./components/leonizHomepage";
+import LeonizAbout from "./components/about";
+import LeonizITSolutions from './components/it_solutions'; // Assume this exists or create placeholder
+import ManagementSolutions from './components/management_solutions';
+import CSRConsulting from './components/csr_consulting';
+import LeonizContact from './components/contact'; // Assume this exists or create placeholder
+
+import './App.css'; // Global styles
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Router>
+      <div className="App">
+        <Routes>
+          <Route path="/" element={<LeonizHomepage />} />
+          <Route path="/about" element={<LeonizAbout />} />
+          <Route path="/it-solutions" element={<LeonizITSolutions />} />
+          <Route path="/management-solutions" element={<ManagementSolutions />} />
+          <Route path="/csr-consulting" element={<CSRConsulting />} />
+          <Route path="/contact" element={<LeonizContact />} />
+
+          
+        </Routes>
+      </div>
+    </Router>
   );
 }
 
